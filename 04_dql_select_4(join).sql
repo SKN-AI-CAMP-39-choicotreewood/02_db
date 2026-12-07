@@ -144,3 +144,113 @@ from
 order by e.dept_code asc;                -- 21 + 3행
 
 
+
+-- cross join(카테시안곱, 곱집합)
+
+-- count(*) : 조회된 행의 개수 반환하는 함수
+select count(*) from tbl_menu;   -- 21행
+select count(*) from tbl_category;   -- 12행
+
+
+select *
+from tbl_menu cross join tbl_category;  -- 252행 = 21 * 12
+
+
+
+/*
+# self join
+# - 하나의 테이블에서
+#   한 행이 다른 행을 참조하는 관계가 있는 경우
+#   같은 테이블 끼리 조인하는 것
+# [tip] 똑같은 테이블이 2개 있다고 생각하면 쉬움
+*/
+
+select * from tbl_category;
+
+
+
+select
+    main.category_code,
+    main.category_name,
+    sub.category_name as "상위 카테고리"
+from tbl_category main
+    join tbl_category sub
+    on main.ref_category_code = sub.category_code;
+
+
+-- 상위 카테고리가 '식사'인 카테고리만 조회
+select
+    main.category_code,
+    main.category_name,
+    sub.category_name as "상위 카테고리"
+from tbl_category main
+    join tbl_category sub
+    on main.ref_category_code = sub.category_code
+where sub.category_name = '식사';
+
+
+-- employeedb로 사용 변경
+use employeedb;
+
+-- 사번, 이름, 사수 사번, 사수 이름 조회 (self join)
+-- 단, 사수가 없는 사람도 조회 결과에 포함시키기
+select
+    emp.emp_id "사번",
+    emp.emp_name "이름",
+    mng.manager_id "사수 사번",
+    mng.emp_name "사수 이름"
+from
+    employee emp
+    left join employee mng
+    on emp.MANAGER_ID = mng.EMP_ID;
+
+
+
+/*
+# multiple join(다중 조인)
+# - 3개 이상의 테이블을 조인하는 것
+# - join 순서가 매우 중요함
+# 예시) a join b join c
+#  ->  (a+b) join c
+#  ->  (a+b+c)
+*/
+
+select * from employee;
+select * from department;
+select * from location;
+
+
+
+select *
+from employee e
+join department d on e.DEPT_CODE = d.DEPT_ID
+join location l on d.LOCATION_ID = l.local_code;
+
+
+-- join 순서가 중요!
+select *
+from employee e
+join location l on d.LOCATION_ID = l.local_code
+join department d on e.DEPT_CODE = d.DEPT_ID;
+-- Error 1054: Unknown column 'd.LOCATION_ID' in 'on clause'
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
