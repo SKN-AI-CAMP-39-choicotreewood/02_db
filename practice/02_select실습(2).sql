@@ -17,7 +17,7 @@ from employee;
 
 select emp_id, emp_name, phone, hire_date, ent_yn
 from employee
-where phone like '%2'
+where phone like '%2' and ent_yn = 'N'
 order by hire_date desc
 limit 3;
 
