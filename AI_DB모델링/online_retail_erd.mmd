@@ -1,0 +1,24 @@
+erDiagram
+    customers ||..o{ orders : places
+    orders ||..|{ order_items : contains
+    products ||..o{ order_items : appears_in
+
+    customers {
+        int customer_id PK "고객번호"
+    }
+    products {
+        varchar(20) stock_code PK "상품코드"
+        varchar(255) product_name "상품명"
+    }
+    orders {
+        varchar(20) invoice_no PK "주문번호"
+        datetime invoice_date "주문일시"
+        int customer_id FK "고객번호"
+    }
+    order_items {
+        bigint order_item_id PK "자동 생성 상세 행 ID"
+        varchar(20) invoice_no FK "주문번호"
+        varchar(20) stock_code FK "상품코드"
+        int quantity "수량"
+        decimal unit_price "주문 당시 단가 GBP, DECIMAL(12,4)"
+    }
